@@ -1,12 +1,13 @@
 package ru.swa.darkSoulsBonfire;
 
 import org.bukkit.plugin.java.JavaPlugin;
+import ru.swa.darkSoulsBonfire.listener.BonfireIgnitionListener;
 
 public final class DarkSoulsBonfire extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        // Plugin startup logic
+        getServer().getPluginManager().registerEvents(new BonfireIgnitionListener(), this);
     }
 
     @Override
