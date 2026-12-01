@@ -1,0 +1,6 @@
+name: DarkSoulsBonfire
+version: '${version}'
+
+main: ru.swa.darkSoulsBonfire.DarkSoulsBonfire
+api-version: '26.3'
+load: POSTWORLD
