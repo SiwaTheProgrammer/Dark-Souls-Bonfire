@@ -1,0 +1,21 @@
+package ru.swa.darkSoulsBonfire.listener;
+
+import org.bukkit.block.Block;
+import org.bukkit.block.data.type.Campfire;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockPlaceEvent;
+
+public class BonefirePlaceListener implements Listener {
+
+    @EventHandler
+    public void onBlockPlace(BlockPlaceEvent event) {
+
+        Block block = event.getBlock();
+
+        if (!(block.getBlockData() instanceof Campfire campfire)) return;
+
+        campfire.setLit(false);
+        block.setBlockData(campfire);
+    }
+}
