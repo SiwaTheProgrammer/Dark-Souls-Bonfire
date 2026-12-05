@@ -1,0 +1,54 @@
+package ru.swa.darkSoulsBonfire.application;
+
+import org.bukkit.block.Campfire;
+import org.bukkit.entity.Player;
+import ru.swa.darkSoulsBonfire.domain.BFSpawnPoint;
+import ru.swa.darkSoulsBonfire.domain.PlayerData;
+import ru.swa.darkSoulsBonfire.domain.SpawnPointRepository;
+
+import java.util.*;
+
+public class SpawnPointService {
+
+    private final SpawnPointRepository spRepository;
+
+    public SpawnPointService(SpawnPointRepository SPRepository) {
+        this.spRepository = SPRepository;
+    }
+
+    public void addBonfireToPlayer(Campfire campfire, Player player) {
+
+        UUID playerID = player.getUniqueId();
+
+        if (spRepository.findAll().isPresent()) {
+            PlayerData data = spRepository.findAll().get().get(playerID);
+            Set<BFSpawnPoint> spawnPoints = data.spawnPoints();
+
+            BFSpawnPoint spawnPoint = new BFSpawnPoint(campfire.getWorld().getUID(), campfire.getX(), campfire.getY(), campfire.getZ());
+            spawnPoints.add(spawnPoint);
+            spRepository.remove(playerID);
+
+            PlayerData newData = new PlayerData(spawnPoints,spawnPoint);
+
+            spRepository.save(playerID, newData);
+        } else {
+            Set<BFSpawnPoint> spawnPoints = new HashSet<>();
+            BFSpawnPoint spawnPoint = new BFSpawnPoint(campfire.getWorld().getUID(), campfire.getX(), campfire.getY(), campfire.getZ());
+
+            spawnPoints.add(spawnPoint);
+            PlayerData data = new PlayerData(spawnPoints,spawnPoint);
+
+            spRepository.save(playerID, data);
+        }
+
+    }
+
+    public Set<BFSpawnPoint> getAllSP(UUID playerId) {
+        return spRepository.findAll()
+                .map(map -> map.get(playerId))
+                .map(PlayerData::spawnPoints)
+                .orElse(Collections.emptySet());
+    }
+
+
+}
