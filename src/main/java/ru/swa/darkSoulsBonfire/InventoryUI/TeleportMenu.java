@@ -14,7 +14,7 @@ import java.util.Set;
 public class TeleportMenu {
 
     private static final String TITLE = "Перемещение";
-    public static final NamespacedKey TELEPORT_MENU_KEY = new NamespacedKey("TeleportUI", "gui_button_id");
+    public static final NamespacedKey TELEPORT_MENU_KEY = new NamespacedKey("teleport_menu", "gui_button_id");
 
 
     public void open(Player player, Set<BFSpawnPoint> spawnPoints) {

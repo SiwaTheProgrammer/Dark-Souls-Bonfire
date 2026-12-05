@@ -11,7 +11,7 @@ import org.bukkit.inventory.ItemStack;
 public class BonfireMenu {
     public static final String TITLE = "Костер возрождения";
 
-    public static final NamespacedKey MAIN_MENU_KEY = new NamespacedKey("BonfireUI", "gui_button_id");
+    public static final NamespacedKey MAIN_MENU_KEY = new NamespacedKey("bonfire_menu", "gui_button_id");
     public void open(Player player) {
 
         Component title = Component.text(TITLE);
