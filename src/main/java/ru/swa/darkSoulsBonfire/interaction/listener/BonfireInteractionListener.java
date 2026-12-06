@@ -32,6 +32,8 @@ public class BonfireInteractionListener implements Listener {
         Block block = event.getClickedBlock();
         if (block == null) return;
 
+        if (!(block.getBlockData() instanceof org.bukkit.block.data.type.Campfire data) || !data.isLit()) return;
+
         Material type = block.getType();
         if (type != Material.CAMPFIRE) return;
 
@@ -45,5 +47,6 @@ public class BonfireInteractionListener implements Listener {
         bonfireMenu.open(player);
         player.setRespawnLocation(loc);
         player.playSound(loc, Sound.BLOCK_PORTAL_AMBIENT, SoundCategory.MASTER, 1.0f, 0.7f);
+        event.setCancelled(true);
     }
 }

@@ -3,11 +3,12 @@ package ru.swa.darkSoulsBonfire.interaction.listener;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.title.Title;
-import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.SoundCategory;
+import org.bukkit.block.data.type.Campfire;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockIgniteEvent;
 
@@ -15,31 +16,32 @@ import java.time.Duration;
 
 public class BonfireIgnitionListener implements Listener {
 
-    @EventHandler
+    private static final TextColor GOLD = TextColor.fromHexString("#FDCB4D");
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onBlockIgnite(BlockIgniteEvent event) {
-        if (!(event.getIgnitingEntity() instanceof Player player))
-            return;
+           if (!(event.getBlock().getBlockData() instanceof Campfire)) return;
 
+      if (event.getCause() != BlockIgniteEvent.IgniteCause.FLINT_AND_STEEL) return;
 
-        if (event.getBlock().getType() != Material.CAMPFIRE) return;
+      Player player = event.getPlayer();
+      if (player == null) return;
 
-        Component mainTitle = Component.text("КОСТЕР ЗАЖЖЕН", TextColor.fromHexString("#FDCB4D"));
-        Component subtitle = Component.text("", TextColor.fromHexString("#FDCB4D"));
+      Component mainTitle = Component.text("КОСТЕР ЗАЖЖЕН", GOLD);
+      Component subtitle  = Component.empty();
+      Title.Times times = Title.Times.times(
+              Duration.ofMillis(500),
+              Duration.ofMillis(3000),
+              Duration.ofMillis(1000)
+      );
+      player.showTitle(Title.title(mainTitle, subtitle, times));
 
-        Title.Times times = Title.Times.times(
-                Duration.ofMillis(500),  // fade-in
-                Duration.ofMillis(3000), // stay
-                Duration.ofMillis(1000)  // fade-out
-        );
-
-        Title title = Title.title(mainTitle,subtitle,times);
-        player.showTitle(title);
-        player.playSound(
-                event.getBlock().getLocation(),
-                Sound.BLOCK_RESPAWN_ANCHOR_SET_SPAWN,
-                SoundCategory.MASTER,
-                1.0f,
-                0.75f
-        );
+      player.playSound(
+              player.getLocation(),
+              Sound.BLOCK_RESPAWN_ANCHOR_SET_SPAWN,
+              SoundCategory.MASTER,
+              1.0f,
+              0.75f
+      );
     }
 }
