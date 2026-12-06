@@ -1,4 +1,4 @@
-package ru.swa.darkSoulsBonfire.listener;
+package ru.swa.darkSoulsBonfire.interaction.listener;
 
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -6,16 +6,16 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
-import ru.swa.darkSoulsBonfire.InventoryUI.BonfireMenu;
-import ru.swa.darkSoulsBonfire.InventoryUI.TeleportMenu;
+import ru.swa.darkSoulsBonfire.interaction.InventoryUI.BonfireMenu;
+import ru.swa.darkSoulsBonfire.interaction.InventoryUI.TeleportMenu;
 import ru.swa.darkSoulsBonfire.application.SpawnPointService;
 
-public class BonfireUIClickListener implements Listener {
+public class MainMenuClickListener implements Listener {
 
     private final TeleportMenu teleportMenu;
     private final SpawnPointService service;
 
-    public BonfireUIClickListener(TeleportMenu teleportMenu, SpawnPointService service) {
+    public MainMenuClickListener(TeleportMenu teleportMenu, SpawnPointService service) {
         this.teleportMenu = teleportMenu;
         this.service = service;
     }
@@ -38,7 +38,7 @@ public class BonfireUIClickListener implements Listener {
                 case "teleport_button" :
                     event.getWhoClicked().closeInventory();
                     Player player = (Player) event.getWhoClicked();
-                    teleportMenu.open(player,service.getAllSP(player.getUniqueId()));
+                    teleportMenu.open(player,service.getAllSP(player));
                     break;
                 case "repair_button" :
                     break;

@@ -1,4 +1,4 @@
-package ru.swa.darkSoulsBonfire.listener;
+package ru.swa.darkSoulsBonfire.interaction.listener;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;

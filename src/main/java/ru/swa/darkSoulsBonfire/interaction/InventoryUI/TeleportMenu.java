@@ -1,4 +1,4 @@
-package ru.swa.darkSoulsBonfire.InventoryUI;
+package ru.swa.darkSoulsBonfire.interaction.InventoryUI;
 
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
@@ -13,7 +13,7 @@ import java.util.Set;
 
 public class TeleportMenu {
 
-    private static final String TITLE = "Перемещение";
+    public static final String TITLE = "Перемещение";
     public static final NamespacedKey TELEPORT_MENU_KEY = new NamespacedKey("teleport_menu", "gui_button_id");
 
 

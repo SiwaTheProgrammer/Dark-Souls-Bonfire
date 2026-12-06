@@ -1,4 +1,4 @@
-package ru.swa.darkSoulsBonfire.listener;
+package ru.swa.darkSoulsBonfire.interaction.listener;
 
 import org.bukkit.Material;
 import org.bukkit.block.Block;
