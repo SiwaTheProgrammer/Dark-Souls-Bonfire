@@ -7,6 +7,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.Plugin;
 import ru.swa.darkSoulsBonfire.domain.BFSpawnPoint;
 
 import java.util.Set;
@@ -14,8 +15,11 @@ import java.util.Set;
 public class TeleportMenu {
 
     public static final String TITLE = "Перемещение";
-    public static final NamespacedKey TELEPORT_MENU_KEY = new NamespacedKey("teleport_menu", "gui_button_id");
+    public final NamespacedKey teleportMenuKey;
 
+    public TeleportMenu(Plugin plugin) {
+        this.teleportMenuKey = new NamespacedKey(plugin, "telepot_gui_plugin");
+    }
 
     public void open(Player player, Set<BFSpawnPoint> spawnPoints) {
 
@@ -25,7 +29,7 @@ public class TeleportMenu {
         int i = 0;
         for (var sp : spawnPoints) {
             ItemStack item =  InventoryUIManager.createButton(
-                    TELEPORT_MENU_KEY, Material.CAMPFIRE,
+                    teleportMenuKey, Material.CAMPFIRE,
                     "teleport_point_" + i,
                     "Костер #" + i + 1,
                     "Переместиться на костёр в координатах (" + sp.x() + ", " + sp.y() + ", " + sp.z() + ")"

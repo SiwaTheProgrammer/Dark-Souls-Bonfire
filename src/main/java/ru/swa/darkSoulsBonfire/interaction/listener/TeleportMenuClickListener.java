@@ -9,7 +9,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
-import ru.swa.darkSoulsBonfire.interaction.InventoryUI.BonfireMenu;
 import ru.swa.darkSoulsBonfire.interaction.InventoryUI.TeleportMenu;
 import ru.swa.darkSoulsBonfire.application.SpawnPointService;
 import ru.swa.darkSoulsBonfire.domain.BFSpawnPoint;
@@ -19,9 +18,11 @@ import java.util.Objects;
 
 public class TeleportMenuClickListener implements Listener {
     private final SpawnPointService service;
+    private final TeleportMenu teleportMenu;
 
-    public TeleportMenuClickListener(SpawnPointService service) {
+    public TeleportMenuClickListener(SpawnPointService service, TeleportMenu bonfireMenu) {
         this.service = service;
+        this.teleportMenu = bonfireMenu;
     }
 
     @EventHandler
@@ -36,7 +37,7 @@ public class TeleportMenuClickListener implements Listener {
 
         Player player = (Player) event.getWhoClicked();
 
-        String id = clicked.getItemMeta().getPersistentDataContainer().get(BonfireMenu.MAIN_MENU_KEY, PersistentDataType.STRING);
+        String id = clicked.getItemMeta().getPersistentDataContainer().get(teleportMenu.teleportMenuKey, PersistentDataType.STRING);
         if (id != null) {
             int spId = Integer.parseInt(List.of(id.split("_")).getLast());
             BFSpawnPoint sp = service.getAllSP(player)

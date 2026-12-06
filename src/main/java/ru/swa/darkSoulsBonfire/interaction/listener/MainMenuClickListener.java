@@ -13,10 +13,12 @@ import ru.swa.darkSoulsBonfire.application.SpawnPointService;
 public class MainMenuClickListener implements Listener {
 
     private final TeleportMenu teleportMenu;
+    private final BonfireMenu bonfireMenu;
     private final SpawnPointService service;
 
-    public MainMenuClickListener(TeleportMenu teleportMenu, SpawnPointService service) {
+    public MainMenuClickListener(TeleportMenu teleportMenu,BonfireMenu bonfireMenu, SpawnPointService service) {
         this.teleportMenu = teleportMenu;
+        this.bonfireMenu = bonfireMenu;
         this.service = service;
     }
 
@@ -32,7 +34,7 @@ public class MainMenuClickListener implements Listener {
         event.setCancelled(true);
 
 
-        String id = clicked.getItemMeta().getPersistentDataContainer().get(BonfireMenu.MAIN_MENU_KEY, PersistentDataType.STRING);
+        String id = clicked.getItemMeta().getPersistentDataContainer().get(bonfireMenu.mainMenuKey, PersistentDataType.STRING);
         if (id != null) {
             switch (id) {
                 case "teleport_button" :
