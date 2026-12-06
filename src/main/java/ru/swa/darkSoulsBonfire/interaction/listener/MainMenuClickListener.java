@@ -6,8 +6,8 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
-import ru.swa.darkSoulsBonfire.interaction.InventoryUI.BonfireMenu;
-import ru.swa.darkSoulsBonfire.interaction.InventoryUI.TeleportMenu;
+import ru.swa.darkSoulsBonfire.interaction.inventoryUI.BonfireMenu;
+import ru.swa.darkSoulsBonfire.interaction.inventoryUI.TeleportMenu;
 import ru.swa.darkSoulsBonfire.application.SpawnPointService;
 
 public class MainMenuClickListener implements Listener {

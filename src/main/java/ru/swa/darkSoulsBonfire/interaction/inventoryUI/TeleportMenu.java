@@ -1,4 +1,4 @@
-package ru.swa.darkSoulsBonfire.interaction.InventoryUI;
+package ru.swa.darkSoulsBonfire.interaction.inventoryUI;
 
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;

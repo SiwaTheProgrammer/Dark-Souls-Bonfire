@@ -22,6 +22,10 @@ public class SpawnPointService {
 
         if (spRepository.findAll().isPresent()) {
             PlayerData data = spRepository.findAll().get().get(playerID);
+            if (data == null) {
+                addNewSPSet(playerID, campfire);
+                return;
+            }
             Set<BFSpawnPoint> spawnPoints = data.spawnPoints();
 
             BFSpawnPoint spawnPoint = new BFSpawnPoint(campfire.getWorld().getUID(), campfire.getX(), campfire.getY(), campfire.getZ());
@@ -32,13 +36,7 @@ public class SpawnPointService {
 
             spRepository.save(playerID, newData);
         } else {
-            Set<BFSpawnPoint> spawnPoints = new HashSet<>();
-            BFSpawnPoint spawnPoint = new BFSpawnPoint(campfire.getWorld().getUID(), campfire.getX(), campfire.getY(), campfire.getZ());
-
-            spawnPoints.add(spawnPoint);
-            PlayerData data = new PlayerData(spawnPoints,spawnPoint);
-
-            spRepository.save(playerID, data);
+            addNewSPSet(playerID, campfire);
         }
 
     }
@@ -68,6 +66,16 @@ public class SpawnPointService {
             addBonfireToPlayer(campfire,player);
         }
 
+    }
+
+    private void addNewSPSet(UUID playerID, Campfire campfire) {
+        Set<BFSpawnPoint> spawnPoints = new HashSet<>();
+        BFSpawnPoint spawnPoint = new BFSpawnPoint(campfire.getWorld().getUID(), campfire.getX(), campfire.getY(), campfire.getZ());
+
+        spawnPoints.add(spawnPoint);
+        PlayerData data = new PlayerData(spawnPoints,spawnPoint);
+
+        spRepository.save(playerID, data);
     }
 
 }

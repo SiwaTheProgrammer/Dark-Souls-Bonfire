@@ -1,8 +1,8 @@
 package ru.swa.darkSoulsBonfire;
 
 import org.bukkit.plugin.java.JavaPlugin;
-import ru.swa.darkSoulsBonfire.interaction.InventoryUI.BonfireMenu;
-import ru.swa.darkSoulsBonfire.interaction.InventoryUI.TeleportMenu;
+import ru.swa.darkSoulsBonfire.interaction.inventoryUI.BonfireMenu;
+import ru.swa.darkSoulsBonfire.interaction.inventoryUI.TeleportMenu;
 import ru.swa.darkSoulsBonfire.application.SpawnPointService;
 import ru.swa.darkSoulsBonfire.infrastructure.SpawnPointRepositoryInMemory;
 import ru.swa.darkSoulsBonfire.interaction.listener.*;

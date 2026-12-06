@@ -11,7 +11,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
-import ru.swa.darkSoulsBonfire.interaction.InventoryUI.BonfireMenu;
+import ru.swa.darkSoulsBonfire.interaction.inventoryUI.BonfireMenu;
 import ru.swa.darkSoulsBonfire.application.SpawnPointService;
 
 public class BonfireInteractionListener implements Listener {
