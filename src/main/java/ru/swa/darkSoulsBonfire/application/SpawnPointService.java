@@ -54,6 +54,11 @@ public class SpawnPointService {
 
         if (spRepository.findAll().isPresent()) {
             PlayerData data = spRepository.findAll().get().get(playerID);
+
+            if (data == null) {
+                return;
+            }
+
             Set<BFSpawnPoint> spawnPoints = data.spawnPoints();
 
             BFSpawnPoint spawnPoint = new BFSpawnPoint(campfire.getWorld().getUID(), campfire.getX(), campfire.getY(), campfire.getZ());
