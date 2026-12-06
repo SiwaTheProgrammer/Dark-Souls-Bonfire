@@ -43,7 +43,8 @@ public class BonfireInteractionListener implements Listener {
 
         Location loc = block.getLocation();
 
-        service.addBonfireToPlayer((Campfire) block, player);
+        if (!(block.getState() instanceof Campfire campfireState)) return;
+        service.addBonfireToPlayer(campfireState, player);
         bonfireMenu.open(player);
         player.setRespawnLocation(loc);
         player.playSound(loc, Sound.BLOCK_PORTAL_AMBIENT, SoundCategory.MASTER, 1.0f, 0.7f);
