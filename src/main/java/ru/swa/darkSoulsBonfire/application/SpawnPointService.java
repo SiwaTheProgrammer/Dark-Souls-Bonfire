@@ -32,13 +32,21 @@ public class SpawnPointService {
             spawnPoints.add(spawnPoint);
             spRepository.remove(playerID);
 
-            PlayerData newData = new PlayerData(spawnPoints,spawnPoint);
+            PlayerData newData = new PlayerData(spawnPoints,data.activeSpawnPoint() == null ? spawnPoint : data.activeSpawnPoint());
 
             spRepository.save(playerID, newData);
         } else {
             addNewSPSet(playerID, campfire);
         }
 
+    }
+
+    public BFSpawnPoint getActiveSP (Player player) {
+        UUID playerId = player.getUniqueId();
+        return spRepository.findAll()
+                .map(map -> map.get(playerId))
+                .map(PlayerData::activeSpawnPoint)
+                .orElse(null);
     }
 
     public Set<BFSpawnPoint> getAllSP(Player player) {

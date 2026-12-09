@@ -1,5 +1,6 @@
 package ru.swa.darkSoulsBonfire.interaction.listener;
 
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.block.Campfire;
@@ -27,7 +28,9 @@ public class TeleportMenuClickListener implements Listener {
 
     @EventHandler
     public void onClick(InventoryClickEvent event) {
-        if (!event.getInventory().getType().name().equals(TeleportMenu.TITLE)) return;
+        if (!event.getView().title().equals(Component.text(TeleportMenu.TITLE))) {
+            return;
+        }
         ItemStack clicked = event.getCurrentItem();
         if (clicked == null || !clicked.hasItemMeta()) {
             return;

@@ -44,10 +44,11 @@ public class BonfireInteractionListener implements Listener {
         Location loc = block.getLocation();
 
         if (!(block.getState() instanceof Campfire campfireState)) return;
-        service.addBonfireToPlayer(campfireState, player);
+        service.setActiveSP(campfireState,player);
         bonfireMenu.open(player);
         player.setRespawnLocation(loc);
         player.playSound(loc, Sound.BLOCK_PORTAL_AMBIENT, SoundCategory.MASTER, 1.0f, 0.7f);
+        player.sendMessage("точка возрождения установлена");
         event.setCancelled(true);
     }
 }

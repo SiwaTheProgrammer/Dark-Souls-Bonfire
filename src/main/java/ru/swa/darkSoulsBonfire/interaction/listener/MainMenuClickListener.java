@@ -1,5 +1,6 @@
 package ru.swa.darkSoulsBonfire.interaction.listener;
 
+import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -25,14 +26,16 @@ public class MainMenuClickListener implements Listener {
     @EventHandler
     public void onItemClicked(InventoryClickEvent event) {
 
-        if (!event.getInventory().getType().name().equals(BonfireMenu.TITLE)) return;
-        ItemStack clicked = event.getCurrentItem();
-        if (clicked == null || !clicked.hasItemMeta()) {
+        if (!event.getView().title().equals(Component.text(BonfireMenu.TITLE))) {
             return;
         }
+        ItemStack clicked = event.getCurrentItem();
 
         event.setCancelled(true);
 
+        if (clicked == null || !clicked.hasItemMeta()) {
+            return;
+        }
 
         String id = clicked.getItemMeta().getPersistentDataContainer().get(bonfireMenu.mainMenuKey, PersistentDataType.STRING);
         if (id != null) {

@@ -31,7 +31,7 @@ public class TeleportMenu {
             ItemStack item =  InventoryUIManager.createButton(
                     teleportMenuKey, Material.CAMPFIRE,
                     "teleport_point_" + i,
-                    "Костер #" + i + 1,
+                    "Костер #" + (i + 1),
                     "Переместиться на костёр в координатах (" + sp.x() + ", " + sp.y() + ", " + sp.z() + ")"
                     );
             gui.setItem(i, item);

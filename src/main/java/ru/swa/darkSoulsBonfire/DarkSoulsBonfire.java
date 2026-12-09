@@ -18,7 +18,7 @@ public final class DarkSoulsBonfire extends JavaPlugin {
         BonfireMenu bonfireMenu = new BonfireMenu(this);
         TeleportMenu teleportMenu = new TeleportMenu(this);
         getServer().getPluginManager().registerEvents(
-                new BonfireIgnitionListener(), this);
+                new BonfireIgnitionListener(spawnPointService), this);
         getServer().getPluginManager().registerEvents(
                 new BonfirePlaceListener(), this);
         getServer().getPluginManager().registerEvents(
@@ -27,7 +27,8 @@ public final class DarkSoulsBonfire extends JavaPlugin {
                 new MainMenuClickListener(teleportMenu,bonfireMenu, spawnPointService), this);
         getServer().getPluginManager().registerEvents(
                 new TeleportMenuClickListener(spawnPointService,teleportMenu), this);
-
+        getServer().getPluginManager().registerEvents(
+                new RespawnListener(spawnPointService), this);
     }
 
     @Override
