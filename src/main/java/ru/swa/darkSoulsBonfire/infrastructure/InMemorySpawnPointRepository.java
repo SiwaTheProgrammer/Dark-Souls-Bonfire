@@ -8,7 +8,7 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class SpawnPointRepositoryInMemory implements SpawnPointRepository {
+public class InMemorySpawnPointRepository implements SpawnPointRepository {
 
     private final Map<UUID, PlayerData> players = new ConcurrentHashMap<>();
 
