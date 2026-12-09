@@ -6,7 +6,6 @@ import ru.swa.darkSoulsBonfire.infrastructure.JsonSpawnPointRepository;
 import ru.swa.darkSoulsBonfire.interaction.inventoryUI.BonfireMenu;
 import ru.swa.darkSoulsBonfire.interaction.inventoryUI.TeleportMenu;
 import ru.swa.darkSoulsBonfire.application.SpawnPointService;
-import ru.swa.darkSoulsBonfire.infrastructure.InMemorySpawnPointRepository;
 import ru.swa.darkSoulsBonfire.interaction.listener.*;
 
 public final class DarkSoulsBonfire extends JavaPlugin {
@@ -33,6 +32,8 @@ public final class DarkSoulsBonfire extends JavaPlugin {
                 new TeleportMenuClickListener(spawnPointService,teleportMenu), this);
         getServer().getPluginManager().registerEvents(
                 new RespawnListener(spawnPointService), this);
+        getServer().getPluginManager().registerEvents(
+                new BonfireBreakListener(spawnPointService), this);
     }
 
     @Override

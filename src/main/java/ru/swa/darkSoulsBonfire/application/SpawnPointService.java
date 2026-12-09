@@ -81,6 +81,24 @@ public class SpawnPointService {
 
     }
 
+    public void removeSpawnPointFromAllPlayers(Campfire campfire) {
+        BFSpawnPoint target = new BFSpawnPoint(campfire.getWorld().getUID(), campfire.getX(), campfire.getY(), campfire.getZ());
+        spRepository.findAll().ifPresent(map ->
+                map.forEach((playerId, data) -> {
+                    Set<BFSpawnPoint> points = data.spawnPoints();
+                    if (points == null || points.isEmpty()) return;
+
+                    if (!points.remove(target)) return;
+
+                    BFSpawnPoint active = data.activeSpawnPoint();
+                    BFSpawnPoint newActive = target.equals(active) ? null : active;
+
+                    spRepository.remove(playerId);
+                    spRepository.save(playerId, new PlayerData(points, newActive));
+                })
+        );
+    }
+
     private void addNewSPSet(UUID playerID, Campfire campfire) {
         Set<BFSpawnPoint> spawnPoints = new HashSet<>();
         BFSpawnPoint spawnPoint = new BFSpawnPoint(campfire.getWorld().getUID(), campfire.getX(), campfire.getY(), campfire.getZ());

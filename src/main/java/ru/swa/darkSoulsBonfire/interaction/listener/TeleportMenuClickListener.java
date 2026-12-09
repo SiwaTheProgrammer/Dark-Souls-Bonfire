@@ -53,18 +53,18 @@ public class TeleportMenuClickListener implements Listener {
 
             assert sp != null;
             Location loc = new Location(Bukkit.getWorld(sp.worldId()),sp.x(),sp.y(),sp.z());
-            player.teleport(LocationFinder.findSpotNear(loc));
-            player.setRespawnLocation(LocationFinder.findSpotNear(loc), true);
-            player.closeInventory();
-            Block block = Objects.requireNonNull(Bukkit.getWorld(sp.worldId())).getBlockAt(loc);
 
+            Block block = Objects.requireNonNull(Bukkit.getWorld(sp.worldId())).getBlockAt(loc);
             if (!(block.getState() instanceof Campfire campfire)) {
                 player.sendMessage("Костёр был разрушен.");
                 return;
             }
 
-            service.setActiveSP(campfire, player);
+            player.teleport(LocationFinder.findSpotNear(loc));
+            player.setRespawnLocation(LocationFinder.findSpotNear(loc), true);
+            player.closeInventory();
 
+            service.setActiveSP(campfire, player);
         }
     }
 }

@@ -28,7 +28,7 @@ public class BonfireMenu {
                 "Переместиться к другому костру"
         );
 
-        gui.setItem(4,teleportButton);
+        gui.setItem(5,teleportButton);
 
         player.openInventory(gui);
     }
