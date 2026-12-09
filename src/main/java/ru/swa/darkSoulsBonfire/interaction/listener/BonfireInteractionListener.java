@@ -11,6 +11,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
+import ru.swa.darkSoulsBonfire.interaction.LocationFinder;
 import ru.swa.darkSoulsBonfire.interaction.inventoryUI.BonfireMenu;
 import ru.swa.darkSoulsBonfire.application.SpawnPointService;
 
@@ -46,9 +47,9 @@ public class BonfireInteractionListener implements Listener {
         if (!(block.getState() instanceof Campfire campfireState)) return;
         service.setActiveSP(campfireState,player);
         bonfireMenu.open(player);
-        player.setRespawnLocation(loc);
+        player.setRespawnLocation(LocationFinder.findSpotNear(loc),true);
         player.playSound(loc, Sound.BLOCK_PORTAL_AMBIENT, SoundCategory.MASTER, 1.0f, 0.7f);
-        player.sendMessage("точка возрождения установлена");
+        player.sendMessage("Точка возрождения установлена");
         event.setCancelled(true);
     }
 }

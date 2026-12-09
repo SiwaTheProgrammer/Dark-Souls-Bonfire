@@ -8,6 +8,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import ru.swa.darkSoulsBonfire.application.SpawnPointService;
 import ru.swa.darkSoulsBonfire.domain.BFSpawnPoint;
+import ru.swa.darkSoulsBonfire.interaction.LocationFinder;
 
 public class RespawnListener implements Listener {
 
@@ -26,8 +27,7 @@ public class RespawnListener implements Listener {
         if (sp == null) return;
         Location loc = new Location(Bukkit.getWorld(sp.worldId()),sp.x(),sp.y(),sp.z());
 
-        player.setRespawnLocation(loc);
-        player.teleport(loc);
+        player.setRespawnLocation(LocationFinder.findSpotNear(loc),true);
 
     }
 }

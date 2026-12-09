@@ -49,6 +49,7 @@ public class BonfireIgnitionListener implements Listener {
       player.showTitle(Title.title(mainTitle, subtitle, times));
 
       service.addBonfireToPlayer(campfire, player);
+
       player.playSound(
               player.getLocation(),
               Sound.BLOCK_RESPAWN_ANCHOR_SET_SPAWN,
